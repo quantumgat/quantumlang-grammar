@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "QuantumLang",
+  "scopeName": "source.quantumlang",
+  "fileTypes": ["qn"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#annotations" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.quantumlang",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.quantumlang",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.quantumlang",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.quantumlang",
+              "match": "\\\\([nrt0\"'\\\\]|x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]+\\})"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.quantumlang",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.quantumlang",
+              "match": "\\\\([nrt0\"'\\\\]|x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]+\\})"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.quantumlang",
+          "match": "\\b0x[0-9A-Fa-f_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.quantumlang",
+          "match": "\\b0b[01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.quantumlang",
+          "match": "\\b[0-9][0-9_]*(\\.[0-9_]+)?\\b"
+        }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        {
+          "name": "meta.annotation.quantumlang",
+          "match": "#\\[[^\\]]+\\]"
+        },
+        {
+          "name": "storage.type.attribute.quantumlang",
+          "match": "@[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "meta.function.quantumlang",
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.function.quantumlang" },
+            "2": { "name": "entity.name.function.quantumlang" }
+          }
+        },
+        {
+          "name": "meta.type.declaration.quantumlang",
+          "match": "\\b(struct|enum|trait|class|interface|impl)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.quantumlang" },
+            "2": { "name": "entity.name.type.quantumlang" }
+          }
+        },
+        {
+          "name": "meta.module.import.quantumlang",
+          "match": "\\b(import|from|as)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.import.quantumlang" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.quantumlang",
+          "match": "\\b(if|else|match|case|for|while|loop|in|break|continue|return|yield|defer|try|catch|throw)\\b"
+        },
+        {
+          "name": "keyword.other.quantumlang",
+          "match": "\\b(pub|priv|protected|static|const|let|mut|move|ref|where|requires|async|await|spawn|unsafe|extern)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.quantumlang",
+          "match": "\\b(i8|i16|i32|i64|i128|i256|u8|u16|u32|u64|u128|u256|isize|usize|bool|char|str|Text|String|json|Json|decimal|dec128|f32|f64|void|Never)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.quantumlang",
+          "match": "\\b(true|false|null|none|self|Self|super)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.quantumlang",
+          "match": "(==|!=|<=|>=|=>|->|::|\\.\\.|&&|\\|\\||[+\\-*/%&|^!~<>?:=])"
+        }
+      ]
+    }
+  }
+}

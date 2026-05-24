@@ -1,0 +1,28 @@
+{
+  "name": "quantumlang-grammar",
+  "displayName": "QuantumLang Grammar",
+  "description": "TextMate grammar for QuantumLang / QTLang source files.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quantumgat/quantumlang-grammar.git"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "quantumlang",
+        "aliases": ["QuantumLang", "QTLang", "qtlang"],
+        "extensions": [".qn"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "quantumlang",
+        "scopeName": "source.quantumlang",
+        "path": "./syntaxes/quantumlang.tmLanguage.json"
+      }
+    ]
+  }
+}
